@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeHub - Smart Household Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h1>HomeHub</h1>
+                <p>Smart Household Management</p>
+            </div>
+            
+            <!-- Auth Tabs -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="register">Register</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="login-email" required placeholder="Enter your email">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" required placeholder="Enter your password">
+                        <button type="button" class="password-toggle" tabindex="-1">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="remember-me">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" id="forgot-password-link" class="forgot-link">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <div class="auth-divider">
+                    <span>or continue with</span>
+                </div>
+                <div class="social-login">
+                    <button type="button" class="btn btn-social" id="demo-login">
+                        <i class="fas fa-user-circle"></i> Demo Account
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="register-name" required placeholder="Enter your full name">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="register-email" required placeholder="Enter your email">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="register-password" required placeholder="Create a password" minlength="6">
+                        <button type="button" class="password-toggle" tabindex="-1">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-bar"></div>
+                        <span class="strength-text">Password strength</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="register-confirm-password" required placeholder="Confirm your password">
+                        <button type="button" class="password-toggle" tabindex="-1">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Avatar Color</label>
+                    <div class="color-picker">
+                        <input type="radio" name="avatar-color" value="#6366f1" id="color-1" checked>
+                        <label for="color-1" style="background: #6366f1"></label>
+                        <input type="radio" name="avatar-color" value="#ec4899" id="color-2">
+                        <label for="color-2" style="background: #ec4899"></label>
+                        <input type="radio" name="avatar-color" value="#10b981" id="color-3">
+                        <label for="color-3" style="background: #10b981"></label>
+                        <input type="radio" name="avatar-color" value="#f59e0b" id="color-4">
+                        <label for="color-4" style="background: #f59e0b"></label>
+                        <input type="radio" name="avatar-color" value="#ef4444" id="color-5">
+                        <label for="color-5" style="background: #ef4444"></label>
+                        <input type="radio" name="avatar-color" value="#8b5cf6" id="color-6">
+                        <label for="color-6" style="background: #8b5cf6"></label>
+                    </div>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="email-notifications" checked>
+                        <span class="checkmark"></span>
+                        Receive email notifications
+                    </label>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="accept-terms" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#">Terms of Service</a>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+            
+            <!-- Forgot Password Form -->
+            <form id="forgot-password-form" class="auth-form">
+                <div class="back-to-login">
+                    <button type="button" id="back-to-login">
+                        <i class="fas fa-arrow-left"></i> Back to Login
+                    </button>
+                </div>
+                <h3>Reset Password</h3>
+                <p class="form-description">Enter your email address and we'll send you a password reset code.</p>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="forgot-email" required placeholder="Enter your email">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-paper-plane"></i> Send Reset Code
+                </button>
+            </form>
+            
+            <!-- Reset Password Form (with code) -->
+            <form id="reset-password-form" class="auth-form">
+                <div class="back-to-login">
+                    <button type="button" id="back-to-login-2">
+                        <i class="fas fa-arrow-left"></i> Back to Login
+                    </button>
+                </div>
+                <h3>Enter Reset Code</h3>
+                <p class="form-description">We've sent a 6-digit code to your email.</p>
+                <div class="form-group">
+                    <label>Reset Code</label>
+                    <div class="code-input-group">
+                        <input type="text" maxlength="1" class="code-input" data-index="0">
+                        <input type="text" maxlength="1" class="code-input" data-index="1">
+                        <input type="text" maxlength="1" class="code-input" data-index="2">
+                        <input type="text" maxlength="1" class="code-input" data-index="3">
+                        <input type="text" maxlength="1" class="code-input" data-index="4">
+                        <input type="text" maxlength="1" class="code-input" data-index="5">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="new-password" required placeholder="Enter new password" minlength="6">
+                        <button type="button" class="password-toggle" tabindex="-1">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Confirm New Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirm-new-password" required placeholder="Confirm new password">
+                        <button type="button" class="password-toggle" tabindex="-1">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-check"></i> Reset Password
+                </button>
+                <p class="resend-code">
+                    Didn't receive code? <button type="button" id="resend-code">Resend</button>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App (same as before but with additional settings) -->
+    <div id="app" class="app hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-home"></i>
+                    <span>HomeHub</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="tasks">
+                    <i class="fas fa-tasks"></i>
+                    <span>Tasks</span>
+                </a>
+                <a href="#" class="nav-item" data-page="expenses">
+                    <i class="fas fa-wallet"></i>
+                    <span>Expenses</span>
+                </a>
+                <a href="#" class="nav-item" data-page="rewards">
+                    <i class="fas fa-gift"></i>
+                    <span>Rewards</span>
+                </a>
+                <a href="#" class="nav-item" data-page="members">
+                    <i class="fas fa-users"></i>
+                    <span>Members</span>
+                </a>
+                <a href="#" class="nav-item" data-page="achievements">
+                    <i class="fas fa-trophy"></i>
+                    <span>Achievements</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info" id="sidebar-user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name">User</span>
+                        <span class="user-role">Member</span>
+                    </div>
+                </div>
+                <button id="logout-btn" class="btn-icon" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <button id="mobile-menu-btn" class="btn-icon mobile-only">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="global-search" placeholder="Quick search (Ctrl+K)">
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="points-display" id="header-points">
+                        <i class="fas fa-coins"></i>
+                        <span>0</span>
+                    </div>
+                    <button id="notifications-btn" class="btn-icon notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge hidden">0</span>
+                    </button>
+                    <button id="theme-toggle" class="btn-icon" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="settings-btn" class="btn-icon" title="Settings">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Notification Panel -->
+            <div id="notification-panel" class="notification-panel hidden">
+                <div class="notification-header">
+                    <h3>Notifications</h3>
+                    <button id="clear-notifications" class="btn btn-sm">Clear All</button>
+                </div>
+                <div id="notification-list" class="notification-list"></div>
+            </div>
+
+            <!-- Pages Container -->
+            <div class="page-container">
+                <!-- Dashboard Page -->
+                <div id="page-dashboard" class="page active">
+                    <div class="page-header">
+                        <h1>Dashboard</h1>
+                        <p>Welcome back! Here's your household overview.</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon tasks">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-tasks-completed">0</span>
+                                <span class="stat-label">Tasks Completed</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon pending">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-tasks-pending">0</span>
+                                <span class="stat-label">Pending Tasks</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon points">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-total-points">0</span>
+                                <span class="stat-label">Total Points</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon balance">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-balance">$0</span>
+                                <span class="stat-label">Your Balance</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card leaderboard-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-trophy"></i> Points Leaderboard</h3>
+                            </div>
+                            <div id="leaderboard" class="leaderboard"></div>
+                        </div>
+
+                        <div class="dashboard-card activity-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-stream"></i> Recent Activity</h3>
+                            </div>
+                            <div id="activity-feed" class="activity-feed"></div>
+                        </div>
+
+                        <div class="dashboard-card chart-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-chart-bar"></i> Weekly Task Activity</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="tasks-chart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card balances-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-balance-scale"></i> Outstanding Balances</h3>
+                            </div>
+                            <div id="balances-overview" class="balances-overview"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tasks Page -->
+                <div id="page-tasks" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1>Tasks</h1>
+                            <p>Manage household tasks and earn points!</p>
+                        </div>
+                        <button id="add-task-btn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> New Task (Ctrl+N)
+                        </button>
+                    </div>
+
+                    <div class="kanban-board">
+                        <div class="kanban-column" data-status="pending">
+                            <div class="column-header">
+                                <h3><i class="fas fa-inbox"></i> Pending</h3>
+                                <span class="task-count" id="pending-count">0</span>
+                            </div>
+                            <div class="task-list" id="pending-tasks" data-status="pending"></div>
+                        </div>
+                        <div class="kanban-column" data-status="in-progress">
+                            <div class="column-header">
+                                <h3><i class="fas fa-spinner"></i> In Progress</h3>
+                                <span class="task-count" id="in-progress-count">0</span>
+                            </div>
+                            <div class="task-list" id="in-progress-tasks" data-status="in-progress"></div>
+                        </div>
+                        <div class="kanban-column" data-status="done">
+                            <div class="column-header">
+                                <h3><i class="fas fa-check-circle"></i> Done</h3>
+                                <span class="task-count" id="done-count">0</span>
+                            </div>
+                            <div class="task-list" id="done-tasks" data-status="done"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expenses Page -->
+                <div id="page-expenses" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1>Expenses</h1>
+                            <p>Track and split household expenses.</p>
+                        </div>
+                        <button id="add-expense-btn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Expense
+                        </button>
+                    </div>
+
+                    <div class="expense-overview">
+                        <div class="balance-card you-owe">
+                            <div class="balance-icon">
+                                <i class="fas fa-arrow-up"></i>
+                            </div>
+                            <div class="balance-info">
+                                <span class="balance-label">You Owe</span>
+                                <span class="balance-amount" id="you-owe">$0.00</span>
+                            </div>
+                        </div>
+                        <div class="balance-card you-get">
+                            <div class="balance-icon">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                            <div class="balance-info">
+                                <span class="balance-label">You Get</span>
+                                <span class="balance-amount" id="you-get">$0.00</span>
+                            </div>
+                        </div>
+                        <div class="balance-card net-balance">
+                            <div class="balance-icon">
+                                <i class="fas fa-equals"></i>
+                            </div>
+                            <div class="balance-info">
+                                <span class="balance-label">Net Balance</span>
+                                <span class="balance-amount" id="net-balance">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="expenses-grid">
+                        <div class="expenses-section">
+                            <div class="section-header">
+                                <h3><i class="fas fa-exchange-alt"></i> Simplified Debts</h3>
+                                <button id="settle-all-btn" class="btn btn-sm btn-success admin-only">
+                                    <i class="fas fa-check-double"></i> Settle All
+                                </button>
+                            </div>
+                            <div id="debts-list" class="debts-list"></div>
+                        </div>
+
+                        <div class="expenses-section">
+                            <div class="section-header">
+                                <h3><i class="fas fa-history"></i> Expense History</h3>
+                                <select id="expense-filter" class="select-sm">
+                                    <option value="all">All Categories</option>
+                                    <option value="groceries">🛒 Groceries</option>
+                                    <option value="utilities">💡 Utilities</option>
+                                    <option value="rent">🏠 Rent</option>
+                                    <option value="entertainment">🎬 Entertainment</option>
+                                    <option value="dining">🍽️ Dining</option>
+                                    <option value="transportation">🚗 Transportation</option>
+                                    <option value="other">📦 Other</option>
+                                </select>
+                            </div>
+                            <div id="expense-history" class="expense-history"></div>
+                        </div>
+                    </div>
+
+                    <div class="expense-chart-section">
+                        <h3><i class="fas fa-chart-pie"></i> Expenses by Category</h3>
+                        <div class="chart-container">
+                            <canvas id="expense-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rewards Page -->
+                <div id="page-rewards" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1>Rewards Shop</h1>
+                            <p>Redeem your hard-earned points!</p>
+                        </div>
+                        <div class="points-balance">
+                            <i class="fas fa-coins"></i>
+                            <span id="rewards-points-balance">0 Points</span>
+                        </div>
+                    </div>
+
+                    <div id="rewards-grid" class="rewards-grid"></div>
+
+                    <div class="redemption-history">
+                        <h3><i class="fas fa-history"></i> Redemption History</h3>
+                        <div id="redemption-list" class="redemption-list"></div>
+                    </div>
+                </div>
+
+                <!-- Members Page -->
+                <div id="page-members" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1>Members</h1>
+                            <p>Household members and their stats.</p>
+                        </div>
+                        <button id="invite-member-btn" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> Invite Member
+                        </button>
+                    </div>
+
+                    <div id="members-grid" class="members-grid"></div>
+                </div>
+
+                <!-- Achievements Page -->
+                <div id="page-achievements" class="page">
+                    <div class="page-header">
+                        <h1>Achievements</h1>
+                        <p>Unlock badges by completing milestones!</p>
+                    </div>
+
+                    <div id="achievements-grid" class="achievements-grid"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Task Modal -->
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="task-modal-title">New Task</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+                <div class="form-group">
+                    <label>Task Title</label>
+                    <input type="text" id="task-title" required placeholder="What needs to be done?">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="task-description" placeholder="Add details..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Assign To</label>
+                        <select id="task-assignee" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Points</label>
+                        <input type="number" id="task-points" min="1" max="100" value="10" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Priority</label>
+                        <select id="task-priority">
+                            <option value="low">🟢 Low</option>
+                            <option value="medium" selected>🟡 Medium</option>
+                            <option value="high">🔴 High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Due Date</label>
+                        <input type="date" id="task-due-date">
+                    </div>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="task-notify-email" checked>
+                        <span class="checkmark"></span>
+                        Send email notification to assignee
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Expense Modal -->
+    <div id="expense-modal" class="modal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2>Add Expense</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="expense-form">
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="expense-description" required placeholder="What was this expense for?">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <div class="input-with-icon left-icon">
+                            <span class="input-icon-left">$</span>
+                            <input type="number" id="expense-amount" min="0.01" step="0.01" required placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="expense-category" required>
+                            <option value="groceries">🛒 Groceries</option>
+                            <option value="utilities">💡 Utilities</option>
+                            <option value="rent">🏠 Rent</option>
+                            <option value="entertainment">🎬 Entertainment</option>
+                            <option value="dining">🍽️ Dining</option>
+                            <option value="transportation">🚗 Transportation</option>
+                            <option value="other">📦 Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Paid By</label>
+                    <select id="expense-paid-by" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Split Type</label>
+                    <div class="split-type-selector">
+                        <input type="radio" name="split-type" value="equal" id="split-equal" checked>
+                        <label for="split-equal">
+                            <i class="fas fa-equals"></i>
+                            <span>Equal</span>
+                        </label>
+                        <input type="radio" name="split-type" value="custom" id="split-custom">
+                        <label for="split-custom">
+                            <i class="fas fa-sliders-h"></i>
+                            <span>Custom</span>
+                        </label>
+                        <input type="radio" name="split-type" value="percentage" id="split-percentage">
+                        <label for="split-percentage">
+                            <i class="fas fa-percentage"></i>
+                            <span>Percentage</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Split Between</label>
+                    <div id="split-members" class="split-members"></div>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="expense-notify-email" checked>
+                        <span class="checkmark"></span>
+                        Send email notification to all involved members
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Expense</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Settle Debt Modal -->
+    <div id="settle-modal" class="modal">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <h2>Settle Debt</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="settle-info">
+                <p id="settle-description"></p>
+                <div class="settle-amount" id="settle-amount">$0.00</div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+                <button type="button" id="confirm-settle" class="btn btn-success">Confirm Settlement</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invite Member Modal -->
+    <div id="invite-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Invite Member</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="invite-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="invite-email" required placeholder="Enter email address">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Personal Message (Optional)</label>
+                    <textarea id="invite-message" placeholder="Add a personal message..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Send Invitation
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="settings-content">
+                <div class="settings-section">
+                    <h3>Account Settings</h3>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Email Address</h4>
+                            <p id="settings-email">user@example.com</p>
+                        </div>
+                        <button class="btn btn-sm btn-secondary" id="change-email-btn">Change</button>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Password</h4>
+                            <p>••••••••</p>
+                        </div>
+                        <button class="btn btn-sm btn-secondary" id="change-password-btn">Change</button>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>Notification Settings</h3>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Email Notifications</h4>
+                            <p>Receive notifications via email</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="email-notif-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Task Assignments</h4>
+                            <p>Get notified when assigned a task</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="task-assign-notif" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Expense Updates</h4>
+                            <p>Get notified about new expenses</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="expense-notif" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Debt Settlements</h4>
+                            <p>Get notified when debts are settled</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="settle-notif" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Weekly Summary</h4>
+                            <p>Receive weekly activity summary</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="weekly-summary-notif">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>Appearance</h3>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Dark Mode</h4>
+                            <p>Toggle dark/light theme</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="dark-mode-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Sound Effects</h4>
+                            <p>Play sounds on task completion</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="sound-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Confetti Effects</h4>
+                            <p>Show confetti on achievements</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="confetti-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="danger-zone admin-only">
+                    <h3>Danger Zone</h3>
+                    <button id="reset-all-data" class="btn btn-danger">
+                        <i class="fas fa-trash-alt"></i> Reset All Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="change-password-modal" class="modal">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <h2>Change Password</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="change-password-form">
+                <div class="form-group">
+                    <label>Current Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="current-password" required placeholder="Enter current password">
+                        <button type="button" class="password-toggle" tabindex="-1">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="change-new-password" required placeholder="Enter new password" minlength="6">
+                        <button type="button" class="password-toggle" tabindex="-1">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Confirm New Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="change-confirm-password" required placeholder="Confirm new password">
+                        <button type="button" class="password-toggle" tabindex="-1">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="modal">
+        <div class="modal-content modal-search">
+            <div class="search-input-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search tasks, members, expenses...">
+                <kbd>ESC</kbd>
+            </div>
+            <div id="search-results" class="search-results"></div>
+        </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div id="confetti-container"></div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <span>Please wait...</span>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- CryptoJS fallback for environments without window.crypto.subtle -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
